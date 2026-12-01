@@ -1,7 +1,7 @@
 {
   "name": "@luxalgo/vela",
   "version": "0.10.19",
-  "description": "The open-source core of Vela by LuxAlgo: a charting library with a native high-performance renderer, drawing tools, pluggable chart types and pluggable scripting engines.",
+  "description": "Financial charting library with ICPress dark terminal styling, native WebGL2/Canvas rendering, drawing tools and extensible chart workspaces.",
   "keywords": [
     "charting library",
     "financial charts",
@@ -90,7 +90,9 @@
     "CHANGELOG.md",
     "NOTICE",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "branding",
+    "FORK-CHANGES.md"
   ],
   "author": "LuxAlgo",
   "sideEffects": false,
@@ -129,5 +131,6 @@
   ],
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "private": true
 }

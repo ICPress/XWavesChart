@@ -1,3 +1,4 @@
+// XWaves modification, 2026-11-29: ICPress chrome tokens.
 // The design tokens, as PURE DATA (no DOM) so every layer can share one vocabulary:
 // `createTheme` builds a theme from them and `applyTheme` writes it for the kit's hosts and
 // a chart's own chrome alike. The chart's theme stays the single source of truth — there is
@@ -49,27 +50,28 @@ export function themeTokens(t: ChartTheme): Record<string, string> {
     // Elevation and hover are washes of the foreground over the chart surface, so panels
     // and menus always sit in the same color family as the chart they annotate.
     const dark = isDarkColor(t.background);
+    const icpress = t.background.toUpperCase() === '#0E141F';
     const wash = (a: number) => (dark ? `rgba(255,255,255,${a})` : withAlpha(t.textColor, a + 0.02));
     const elevated = mix(t.background, dark ? '#ffffff' : t.textColor, dark ? 0.03 : 0.05);
     return {
-        '--vela-font': t.fontFamily,
+        '--vela-font': icpress && t.fontFamily.startsWith('"IBM Plex Mono"') ? '"IBM Plex Sans", system-ui, sans-serif' : t.fontFamily,
         '--vela-bg': t.background,
         // Chrome text is slightly brighter than the chart's own axis text, which is
         // deliberately recessive; the chart keeps using `t.textColor` directly.
-        '--vela-fg': dark ? '#d1d4dc' : t.textColor,
-        '--vela-fg-muted': dark ? '#868a96' : withAlpha(t.textColor, 0.62),
-        '--vela-fg-faint': withAlpha(t.textColor, 0.35),
-        '--vela-fg-bright': dark ? '#f0f3fa' : '#000000',
-        '--vela-surface': t.background,
+        '--vela-fg': icpress ? '#E6EDF6' : dark ? '#d1d4dc' : t.textColor,
+        '--vela-fg-muted': icpress ? '#9AA7BA' : dark ? '#868a96' : withAlpha(t.textColor, 0.62),
+        '--vela-fg-faint': icpress ? '#8592A6' : withAlpha(t.textColor, 0.35),
+        '--vela-fg-bright': icpress ? '#E6EDF6' : dark ? '#f0f3fa' : '#000000',
+        '--vela-surface': icpress ? '#111722' : t.background,
         // Panels and menus float ABOVE the chart, so their surface is the wash flattened onto
         // the chart background — opaque, or candles read through the panel.
-        '--vela-surface-elev': elevated,
-        '--vela-surface-overlay': elevated,
+        '--vela-surface-elev': icpress ? '#161E2C' : elevated,
+        '--vela-surface-overlay': icpress ? '#161E2C' : elevated,
         // Recessed fields (inputs, selects) read as cut INTO their panel, so they fall back
         // to the chart surface and are separated from the panel by their border alone.
         '--vela-surface-sunken': t.background,
         '--vela-border': t.borderColor,
-        '--vela-border-strong': dark ? '#34353b' : withAlpha(t.textColor, 0.28),
+        '--vela-border-strong': icpress ? '#2E3A4F' : dark ? '#34353b' : withAlpha(t.textColor, 0.28),
         '--vela-border-soft': t.borderColor,
         // Barely-there rules INSIDE a panel (row separators), where a full border would
         // chop the list into boxes.
@@ -79,7 +81,7 @@ export function themeTokens(t: ChartTheme): Record<string, string> {
         // A deliberately stronger hover for rows inside an already-tinted surface (menu
         // items in an active flyout), where the normal wash would not separate from it.
         '--vela-hover-strong': wash(0.16),
-        '--vela-focus': withAlpha(t.textColor, 0.5),
+        '--vela-focus': icpress ? '#FFC53D' : withAlpha(t.textColor, 0.5),
         '--vela-focus-soft': withAlpha(t.textColor, 0.12),
         // Separator hover — the SAME wash the chart's pane separators paint on hover
         // (soft full-thickness band + solid 2px center line), so DOM-drawn dividers
@@ -93,11 +95,11 @@ export function themeTokens(t: ChartTheme): Record<string, string> {
         '--vela-highlight': HIGHLIGHT,
         // The inverse chip: a filled selected state (active tab, ticked checkbox). Its ink
         // must contrast the fill, so the pair flips together with the theme.
-        '--vela-selected-bg': dark ? '#f0f3fa' : t.textColor,
-        '--vela-selected-fg': dark ? t.background : '#ffffff',
+        '--vela-selected-bg': icpress ? '#FFC53D' : dark ? '#f0f3fa' : t.textColor,
+        '--vela-selected-fg': icpress ? '#0E1420' : dark ? t.background : '#ffffff',
         // Fixed ink for saturated fills (accent buttons, categorical avatars) — those fills
         // are theme-independent, so their ink is too.
-        '--vela-fg-on-fill': '#ffffff',
+        '--vela-fg-on-fill': '#0E1420',
         '--vela-up': t.upColor,
         '--vela-down': t.downColor,
         // Gains and losses (P&L, win rates): the candles' inks unless a theme parts them.

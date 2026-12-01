@@ -130,17 +130,17 @@ describe('NativeRenderer.getConfig — defaults resolve to concrete values', () 
     it('emits a complete, versioned document from the dark theme', () => {
         const cfg = new NativeRenderer().getConfig();
         expect(cfg.version).toBe(CHART_CONFIG_VERSION);
-        expect(cfg.layout).toEqual({ background: '#151619', textColor: '#b2b5be', fontFamily: 'sans-serif', fontSize: 11 });
-        expect(cfg.grid.vertLines).toEqual({ visible: true, color: '#20222c' });
-        expect(cfg.grid.horzLines).toEqual({ visible: true, color: '#20222c' });
+        expect(cfg.layout).toEqual({ background: '#0E141F', textColor: '#8592A6', fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: 11 });
+        expect(cfg.grid.vertLines).toEqual({ visible: true, color: '#1E2737' });
+        expect(cfg.grid.horzLines).toEqual({ visible: true, color: '#1E2737' });
         expect(cfg.crosshair).toEqual({ color: '#9aa0ad', width: 1, style: 'dashed', opacity: 0.4, labelBackground: '#595959' });
-        expect(cfg.priceScale).toEqual({ mode: 'price', log: false, invert: false, priceOnly: false, freePan: false, borderColor: '#2a2b30', labelsVisible: true, currentPriceLine: true, priceLabel: true, countdown: true, indicatorValueLabels: true, indicatorNameLabels: false, animateLastPrice: false });
-        expect(cfg.panes).toEqual({ separatorColor: '#2a2b30' }); // inherits the theme border
+        expect(cfg.priceScale).toEqual({ mode: 'price', log: false, invert: false, priceOnly: false, freePan: false, borderColor: '#2E3A4F', labelsVisible: true, currentPriceLine: true, priceLabel: true, countdown: true, indicatorValueLabels: true, indicatorNameLabels: false, animateLastPrice: false });
+        expect(cfg.panes).toEqual({ separatorColor: '#2E3A4F' }); // inherits the theme border
         expect(cfg.timeScale).toEqual({ timezone: 'UTC' });
-        expect(cfg.candles.upColor).toBe('#089981');
-        expect(cfg.candles.downColor).toBe('#f23645');
-        expect(cfg.candles.borderUpColor).toBe('#089981'); // inherits the body color
-        expect(cfg.candles.wickDownColor).toBe('#f23645');
+        expect(cfg.candles.upColor).toBe('#7EE0A8');
+        expect(cfg.candles.downColor).toBe('#FF8A80');
+        expect(cfg.candles.borderUpColor).toBe('#7EE0A8'); // inherits the body color
+        expect(cfg.candles.wickDownColor).toBe('#FF8A80');
         expect(cfg.series).toEqual({ style: 'candles', baseline: null, spacing: 1 });
     });
 
@@ -257,8 +257,8 @@ describe('NativeRenderer.applyConfig — applies + syncs the live scene fields',
         // …and flipping back to a dark background restores the dark inks.
         r.applyConfig({ layout: { background: '#151619' } });
         cfg = r.getConfig();
-        expect(cfg.layout.textColor).toBe('#b2b5be');
-        expect(cfg.grid.vertLines.color).toBe('#20222c');
+        expect(cfg.layout.textColor).toBe('#8592A6');
+        expect(cfg.grid.vertLines.color).toBe('#1E2737');
     });
 
     it('an explicit textColor in the same patch wins over the ink re-base', () => {
@@ -270,7 +270,7 @@ describe('NativeRenderer.applyConfig — applies + syncs the live scene fields',
     it('does not re-base inks for a same-class background edit', () => {
         const r = new NativeRenderer();
         r.applyConfig({ layout: { background: '#000000' } }); // still dark
-        expect(r.getConfig().layout.textColor).toBe('#b2b5be'); // untouched
+        expect(r.getConfig().layout.textColor).toBe('#8592A6'); // untouched
     });
 
     it('restores the stacking keys — and pre-seeds an indicator that has not mounted yet', () => {
@@ -463,9 +463,9 @@ describe('per-price-style colors — each style is independent (item 15)', () =>
     it('getConfig resolves each style to concrete colors (default = the candle palette)', () => {
         const cfg = new NativeRenderer().getConfig();
         // untouched styles default to the chart up/down so rendering is unchanged…
-        expect(cfg.bars).toEqual({ upColor: '#089981', downColor: '#f23645' });
-        expect(cfg.line).toEqual({ color: '#3b82f6', width: 2 });
-        expect(cfg.area).toEqual({ lineColor: '#3b82f6', width: 2, topColor: 'rgba(59,130,246,0.28)', bottomColor: 'rgba(59,130,246,0.02)' });
+        expect(cfg.bars).toEqual({ upColor: '#7EE0A8', downColor: '#FF8A80' });
+        expect(cfg.line).toEqual({ color: '#7FA2FF', width: 2 });
+        expect(cfg.area).toEqual({ lineColor: '#7FA2FF', width: 2, topColor: 'rgba(127,162,255,0.28)', bottomColor: 'rgba(127,162,255,0.02)' });
         // baseline owns its palette (independent of the candle colors); each area is a
         // two-stop wash of the line color — stronger near the line, fainter at the baseline.
         expect(cfg.baseline).toEqual({
@@ -486,9 +486,9 @@ describe('per-price-style colors — each style is independent (item 15)', () =>
         const cfg = r.getConfig();
         expect(cfg.line).toEqual({ color: '#ff00ff', width: 4 });
         // candles + every other style keep their own (default) colors
-        expect(cfg.candles.upColor).toBe('#089981');
-        expect(cfg.bars.upColor).toBe('#089981');
-        expect(cfg.area.lineColor).toBe('#3b82f6'); // area keeps its own brand default
+        expect(cfg.candles.upColor).toBe('#7EE0A8');
+        expect(cfg.bars.upColor).toBe('#7EE0A8');
+        expect(cfg.area.lineColor).toBe('#7FA2FF'); // area keeps its own brand default
         expect(cfg.baseline.topLineColor).toBe('#089981'); // baseline keeps its own default palette
     });
 

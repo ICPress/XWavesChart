@@ -1,38 +1,22 @@
 <!-- markdownlint-disable no-inline-html first-line-h1 -->
-
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/xwaves-dark.png">
+    <img src="branding/xwaves-light.png" alt="XWaves" width="480">
+  </picture>
 
-  <a href="https://velacharts.dev">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/banner.png">
-      <source media="(prefers-color-scheme: light)" srcset=".github/banner-light.png">
-      <img src=".github/banner.png" alt="Vela™ by LuxAlgo" width="100%">
-    </picture>
-  </a>
+# XWaves Chart
 
-# Vela™
+  **Financial charting library with ICPress dark terminal styling, native WebGL2/Canvas rendering, drawing tools and extensible chart workspaces.**
 
-  <p><strong>Fast, extensible financial charts for the web: the open-source core of <a href="https://vela.luxalgo.com/chart">Vela</a> by LuxAlgo.</strong><br>
-  Headless core · native WebGL2 renderer · batteries-included workspace · plugin SDK</p>
-
-  [![npm version][npm-version-img]][npm-link]
-  [![Downloads][npm-downloads-img]][npm-link]
-  [![License][license-img]][license-link]
-
-  <p>
-    <a href="https://velacharts.dev">Homepage</a> ·
-    <a href="#quick-start">Quick start</a> ·
-    <a href="https://docs.luxalgo.com/vela">Documentation</a> ·
-    <a href="#extending-plugin-sdk">Plugin SDK</a> ·
-    <a href="CHANGELOG.md">Changelog</a> ·
-    <a href="#license-and-attribution">License</a>
-  </p>
-
+  [ICPress](https://icpress.org/) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Upstream source](https://github.com/LuxAlgo/Vela)
 </div>
-
 <!-- markdownlint-enable no-inline-html -->
 
-Vela™ renders interactive financial charts with its own native renderer (WebGL2, with a
+Independent fork of [the upstream LuxAlgo project](https://github.com/LuxAlgo/Vela) (supplied version `0.10.19`). Not affiliated with or endorsed by LuxAlgo or TradingView. Existing API identifiers are retained for source compatibility; upstream npm package names are **local compatibility identifiers only**, not XWaves releases. Do not publish these archives under the upstream package names. See [FORK-CHANGES.md](FORK-CHANGES.md) for the changes and local setup.
+
+
+XWaves Chart renders interactive financial charts with its own native renderer (WebGL2, with a
 canvas2d fallback) and keeps the chart itself headless: drive it entirely from code, or
 drop in the workspace for a complete chart app in one call. Every layer (data providers,
 scripting engines, renderers) plugs in behind a public port and can be swapped without
@@ -40,9 +24,7 @@ touching the rest.
 
 ## What's in the box
 
-<p align="center">
-  <img src=".github/vela-layout.png" alt="Vela package layout" width="100%">
-</p>
+The architecture is inherited from upstream Vela; the package entry points below retain their original names for compatibility.
 
 - **`@luxalgo/vela`**: the headless chart. Data model, engines, drawings, providers,
   native renderer.
@@ -64,7 +46,8 @@ touching the rest.
 ## Installing
 
 ```bash
-npm install @luxalgo/vela
+npm ci
+npm run build
 ```
 
 ## Quick start
@@ -109,18 +92,16 @@ providers, to `window.Vela`.
 
 ## Indicators
 
-Vela™ ships **70+** built-in studies — moving averages, bands and channels, momentum
+XWaves Chart ships **70+** built-in studies — moving averages, bands and channels, momentum
 oscillators, trend and volatility measures, volume studies, and price-anchored
 overlays such as VWAP, SuperTrend, and Pivot Points. They compute from the chart's
 own bars (no scripting engine), and each one gets a legend row, a settings dialog,
 and persistence across reloads. Volume and the visible-range volume profile sit
 alongside them.
 
-Custom scripts still run through pluggable engines. Vela™ **ships none**: install the
+Custom scripts still run through pluggable engines. XWaves Chart **ships none**: install the
 addon for the language you want, or write one against the public `ScriptingEngine` port.
-Pine Script® lives in [`@luxalgo/vela-pinets`](https://github.com/LuxAlgo/Vela-pinets)
-(`npm i @luxalgo/vela-pinets pinets`), which is **AGPL-3.0** because the PineTS runtime it
-executes is. Vela™ itself stays Apache-2.0 and carries no Pine code:
+Use the sibling `XWaveScripting` adapter (upstream `@luxalgo/vela-pinets` API), which is **AGPL-3.0-only** because it integrates PineTS. XWaves Chart itself stays Apache-2.0 and carries no Pine code. See [local setup](FORK-CHANGES.md) before importing the adapter:
 
 ```ts
 import { PineEngine } from '@luxalgo/vela-pinets';
@@ -208,30 +189,12 @@ npm run build        # tsup → dist/
 
 ## License and attribution
 
-Vela™ is licensed under the **Apache License, Version 2.0** (see [LICENSE](LICENSE)).
-The [NOTICE](NOTICE) file adds an **attribution requirement**, and redistributions must
-include it per Apache-2.0 §4(d):
+XWaves Chart retains the upstream **Apache License 2.0** ([LICENSE](LICENSE)) and original [NOTICE](NOTICE). The independent XWaveScripting adapter and PineTS runtime are AGPL-3.0-only; the combined application must meet applicable AGPL obligations.
 
-- Every chart renders a small **Vela™ attribution watermark** — the project logomark,
-  linking to the [project page][homepage] — enabled by default. You may restyle or
-  reposition it to fit your design.
-- You may turn the watermark off (`chart.renderer.set('attribution', false)`) **only if**
-  an equivalent visible attribution is shown elsewhere on the same page or screen, where
-  your users can see it: the name "Vela™" linking to the project page.
-- Removing, hiding, or obscuring the attribution without providing that equivalent
-  notice is not permitted.
-
-This is the same licensing model used by other popular charting libraries, and we're
-grateful when the watermark stays in a visible spot.
-
-No scripting engine ships with this package; the Pine Script® addon
-(`@luxalgo/vela-pinets`) is AGPL-3.0 and licensed separately (see *Indicators*).
+The default chart shows the transparent ICPress header logo (50 CSS px high), a transparent XWaves wordmark (25 CSS px high) on the right, and a permanently visible **Charting by Vela** link to [velacharts.dev](https://velacharts.dev). This replaces the original Vela logomark while retaining equivalent attribution as required by NOTICE. If a host disables or replaces this overlay, it must provide equivalent visible Vela attribution on every chart page or screen. Preserve LICENSE and NOTICE in distributions. The logo assets are separate branding; see [branding/README.md](branding/README.md).
 
 [homepage]: https://velacharts.dev
 
-[npm-version-img]: https://img.shields.io/npm/v/%40luxalgo%2Fvela.svg
-[npm-downloads-img]: https://img.shields.io/npm/dm/%40luxalgo%2Fvela.svg
-[npm-link]: https://www.npmjs.com/package/@luxalgo/vela
 
 [license-img]: https://img.shields.io/badge/license-Apache--2.0-blue.svg
 [license-link]: LICENSE

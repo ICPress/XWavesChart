@@ -51,15 +51,15 @@ import { BEARISH, BULLISH } from './palette';
 import { injectStyles } from './styles';
 import { STATIC_TOKENS, themeTokens, type ChartTheme } from './tokens';
 
-/** The built-in dark chart theme. */
+/** XWaves modification, 2026-11-29: ICPress Compare terminal chart palette. */
 export const DARK_CHART: ChartTheme = {
-    background: '#151619',
-    textColor: '#b2b5be',
-    gridColor: '#20222c',
-    borderColor: '#2a2b30',
-    upColor: BULLISH,
-    downColor: BEARISH,
-    fontFamily: 'sans-serif',
+    background: '#0E141F',
+    textColor: '#8592A6',
+    gridColor: '#1E2737',
+    borderColor: '#2E3A4F',
+    upColor: '#7EE0A8',
+    downColor: '#FF8A80',
+    fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
 };
 
 /** The built-in light chart theme. Candle hues are shared across themes: switching themes

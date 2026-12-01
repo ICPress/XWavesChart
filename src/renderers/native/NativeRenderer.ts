@@ -4601,6 +4601,7 @@ export class NativeRenderer implements IChartRenderer {
             : dataHeight;
         Object.assign(this.attributionEl.style, {
             left: `${(this.toolbarGutter || 0) + 12}px`,
+            ...(this.attributionHtml === null ? { right: `${this.rightAxisW + 12}px` } : {}),
             bottom: `${TIME_AXIS_H + 10 + Math.max(0, dataHeight - paneBottom)}px`,
         });
     }

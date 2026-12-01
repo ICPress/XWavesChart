@@ -1,3 +1,4 @@
+// XWaves modification, 2026-11-29: ICPress accent, directional and chart series colors.
 // The semantic palette — every fixed color Vela ships that is NOT part of a swappable
 // `ChartTheme`. These are brand/meaning constants (an accent stays the accent whichever
 // theme is active), so they live here once instead of being retyped as literals in the
@@ -7,11 +8,11 @@
 // `theme.ts` and must NOT be duplicated here.
 
 /** Selection/menu accent — active entries, "native" badges, selected controls. */
-export const ACCENT = '#2962ff';
+export const ACCENT = '#FFC53D';
 
 /** The lighter brand blue: "on" affordances and the default drawing color, brighter than
  *  {@link ACCENT} so a switch reads clearly enabled. */
-export const ACCENT_BRIGHT = '#38c0fd';
+export const ACCENT_BRIGHT = '#FFC53D';
 
 /** Bullish/bearish reference pair — the dark theme's candle colors, reused wherever a
  *  fixed directional color is needed outside a theme (volume profiles, baseline defaults). */
@@ -22,7 +23,7 @@ export const BEARISH = '#f23645';
 export const NEUTRAL = '#787b86';
 
 /** Attention amber — favorited items. */
-export const HIGHLIGHT = '#e0b400';
+export const HIGHLIGHT = '#FFC53D';
 
 /** Warm accent used by the categorical palette and warning-ish marks. */
 export const WARNING = '#ff9800';
@@ -47,7 +48,7 @@ export const SESSION_OFF = '#9ca3af';
 
 /** Default color of a plain line/area series — a softer blue than {@link ACCENT}, which is
  *  reserved for interactive chrome. */
-export const SERIES_LINE = '#3b82f6';
+export const SERIES_LINE = '#7FA2FF';
 
 /** Crosshair ink: a cool gray that stays legible over both candles and empty surface. */
 export const CROSSHAIR = '#9aa0ad';
